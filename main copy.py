@@ -15,8 +15,6 @@ importlib.reload(ai_reader)
 from app import tarot_engine
 importlib.reload(tarot_engine)
 
-
-from app.ai_reader import AIReader
 from app.tarot_engine import TarotEngine
 
 # ==========================

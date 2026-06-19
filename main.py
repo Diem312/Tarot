@@ -1,8 +1,11 @@
 # streamlit run main.py
 import streamlit as st
 import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-from app.config import GROQ_API_KEY
+GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
+# from app.config import GROQ_API_KEY
+
 from app.llm_reader import LLMReader
 from app.tarot_engine import TarotEngine
 
@@ -15,8 +18,19 @@ from ui.sidebar import display_sidebar
 # ==========================
 # CẤU HÌNH
 # ==========================
-JSON_PATH = r"F:\tarot\data\tarot_images.json"
-CARDS_DIR = r"F:\tarot\cards"
+# JSON_PATH = r"F:\tarot\data\tarot_images.json"
+# CARDS_DIR = r"F:\tarot\cards"
+
+JSON_PATH = os.path.join(
+    BASE_DIR,
+    "data",
+    "tarot_images.json"
+)
+
+CARDS_DIR = os.path.join(
+    BASE_DIR,
+    "cards"
+)
 
 # ==========================
 # KHỞI TẠO
